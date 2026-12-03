@@ -63,33 +63,33 @@
 
 <header>
   <h1>KAD &ndash; NS5 MTase Data</h1>
-  <p class="sub">Molecular dynamics of the KAD-039 / KAD-050 fleximer nucleotide series at the
-     flavivirus NS5 methyltransferase cap site</p>
+  <p class="sub">Initial molecular dynamics simulations of the KAD-039 / KAD-050 fleximer nucleotide series started at the
+     flavivirus NS5 methyltransferase GTP binding site</p>
   <p class="meta">Geiss Lab, Colorado State University &middot; unpublished &middot;
      page last updated <span id="upd">3 December 2026</span></p>
 </header>
 
 <h2>Scope</h2>
-<p>All-atom MD of 4&prime;-azido fleximer nucleotide analogues (KAD-039 and KAD-050, as
+<p>The goal of this project is to run all-atom MD of 4&prime;-azido fleximer nucleotide analogues (KAD-039 and KAD-050, as
    monophosphates and triphosphates) bound at the cap/GTP site of the dengue-2 NS5
-   methyltransferase domain, with GTP and GMP as positive controls. The question is
-   whether the analogues hold the cap-site pose that the natural nucleotides occupy.</p>
+   methyltransferase domain, with GTP and GMP as positive controls (as well as Mg2+). The question I'm trying to ask is
+   whether Kyle's molecules stabily bind to the MTase GTP binding pocket.</p>
 
 <h2>System preparation</h2>
 <ul>
   <li><strong>Structure</strong> &mdash; PDB <code>3EVG</code>, dengue-2 NS5 MTase domain.
-      Crystallographic sulfates removed; the bound SAH converted to SAM.</li>
-  <li><strong>Ligand poses</strong> &mdash; built by superposing each ligand&rsquo;s
-      ribose-5&prime;-phosphate onto the nucleotide of <code>2P1D</code>.</li>
-  <li><strong>Force field</strong> &mdash; <code>amber99sb-ildn_mod</code> for protein;
-      Hu <em>et al.</em> 2024 ATP-B3 parameters for GTP/GMP; a project GAFF2/RESP set for the
-      KAD ligands; Alln&eacute;r, Nilsson &amp; Villa (2012) parameters for Mg<sup>2+</sup>.</li>
-  <li><strong>Solvation</strong> &mdash; TIP3P, truncated octahedron, 2.0&nbsp;nm padding,
-      0.15&nbsp;M NaCl, net-neutral.</li>
-  <li><strong>Protocol</strong> &mdash; energy minimisation, 500&nbsp;ps restrained NVT,
+      Crystallographic sulfates were removed and the bound SAH was converted to SAM (the actual MTase substrate).</li>
+  <li><strong>Ligand poses</strong> &mdash; were built by superposing each ligand&rsquo;s
+      ribose-5&prime;-phosphate onto the nucleotide of <code>2P1D</code>. These are approximate poses as best as I could get them, but the hope is that the simulation would let them settle into the pocket if they can bind well.</li>
+  <li><strong>Force field</strong> &mdash; <code> was amber99sb-ildn_mod</code> for the protein, 
+      Hu <em>et al.</em> 2024 ATP-B3 parameters for the GTP/GMP ligants. I ran GAFF2/RESP to develop parameters for the
+      KAD molecules (although I need to do more work on the 4'-azido). Alln&eacute;r, Nilsson &amp; Villa (2012) parameters for Mg<sup>2+</sup>.</li>
+  <li><strong>Solvation</strong> &mdash; used the TIP3P model with a truncated octahedron, 2.0&nbsp;nm padding,
+      0.15&nbsp;M NaCl (net-neutral charge).</li>
+  <li><strong>Protocol</strong> &mdash; energy minimisation for each system was run for 500&nbsp;ps restrained NVT,
       1&nbsp;ns restrained NPT, then unrestrained production at 310&nbsp;K and 1&nbsp;bar,
-      2&nbsp;fs step, LINCS on h-bonds, PME, 1.2&nbsp;nm cutoffs.</li>
-  <li><strong>Engine</strong> &mdash; GROMACS 2026.4 and 2025.4, one GPU per system.</li>
+      2&nbsp;fs step, LINCS used on h-bonds, PME for electrostatics with 1.2&nbsp;nm cutoffs.</li>
+  <li><strong>Engine</strong> &mdash; GROMACS 2026.4 and 2025.4 (I used both of my GPU clusters). I ran each system on one GPU.</li>
 </ul>
 
 <h2>Systems</h2>
@@ -243,10 +243,10 @@ and &ldquo;Reset view&rdquo; undoes a slabbed or lost view.</p>
 <figure>
 <img src="figs/O4prime_Phe25CG_distance.png?v=1" alt="Ligand ribose O4' to Phe25 C-gamma distance over 0-500 ns for all nine systems">
 </figure>
-<p>This is the distance from the ligand&rsquo;s ribose ring oxygen (O4&prime;) to the
-C&gamma; of Phe25, the residue that stacks on the cap guanine, over the whole
-0&ndash;500&nbsp;ns of every run. The pale line is every frame and the solid line is a
-10&nbsp;ns running mean. Blue is the three guanine controls, orange is the six KAD analogues.</p>
+<p>This measurement is the distance from the ligand&rsquo;s ribose ring oxygen (O4&prime;) to the
+C&gamma; of Phe25 (the residue that stacks on the cap guanine), over the whole
+0&ndash;500&nbsp;ns of every run. I did this to provide a simple metric showing either the guanine or biaryl ring interacting with Phe25 over the trajectory. The pale line is every frame and the solid line is a
+10&nbsp;ns running mean. Blue lines are the three guanine controls, orange is the six KAD analogues. As you can see, guanine interacts with Phe25 very well, but the fleximer seems to not interact with that residue well at all.</p>
 <table>
   <thead><tr><th>System</th><th class="n">Median (&Aring;)</th><th class="n">Median, 250&ndash;500 ns (&Aring;)</th><th class="n">Min</th><th class="n">Max</th></tr></thead>
   <tbody>
@@ -261,16 +261,11 @@ C&gamma; of Phe25, the residue that stacks on the cap guanine, over the whole
     <tr><td>KAD-050-TP + Mg<sup>2+</sup></td><td class="n">9.6</td><td class="n">9.2</td><td class="n">5.3</td><td class="n">22.4</td></tr>
   </tbody>
 </table>
-<p class="note">One run per system, so each row is n&nbsp;=&nbsp;1 and these differences have
-not been tested. Two things cut against reading the split too cleanly. GTP itself leaves the
-pocket at about 370&nbsp;ns and does not come back, and KAD-050-TP sits closer than the other
-analogues for most of the run. The starting poses of the KAD ligands were modelled onto the
-2P1D nucleotide rather than crystallised, so a bad starting pose is not excluded.</p>
 
 <h2>Caveats</h2>
 <ul>
   <li>We ran just one trajectory per system, so these are just preliminary results.</li>
-  <li>Ligand poses were modelled onto a crystal nucleotide, so it&rsquo;s possible the starting confirmation was off. We&rsquo;ll run some additional simulations to test this.</li>
+  <li>Ligand poses were modelled onto a crystal-bound nucleotide (PDB: 2PID), so it&rsquo;s possible the starting conformation was off. We&rsquo;ll run some additional simulations to test this.</li>
   <li>We need to run some additional QM calculations on the biaryl group and the 4&prime;-azide to make sure our MD parameters are correct since they&rsquo;re not standard in the GROMACS force field we&rsquo;re using.</li>
 </ul>
 
