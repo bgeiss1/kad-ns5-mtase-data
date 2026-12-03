@@ -109,23 +109,17 @@
 </table>
 
 <h2>Trajectories</h2>
-<p>There&rsquo;s one video per system, all over the same 0&ndash;500&nbsp;ns window at 1&nbsp;ns per frame. We fitted every structure onto the same reference
-(256 C&alpha;), so the protein sits in the same orientation in all of them and you can compare
-them side by side. The protein is the grey cartoon and Phe25 is red. The ligand, and any residue
-that contacts it in at least a quarter of the frames, are sticks coloured by atom type. SAM is
-orange, and we left its own contact residues out so the pocket stays readable. The green sphere is
-Mg<sup>2+</sup> and the yellow lines are hydrogen bonds between the protein and the ligand
-(3.5&nbsp;&Aring;, 30&deg;). The small red spheres are ordered waters. We picked those sites by
-asking where a water sits for at least half the run at three times the bulk water density we
-measured in that same trajectory, within 6&nbsp;&Aring; of the ligand, and each sphere then tracks
-the actual water sitting in that site frame by frame.</p>
+<p>Each simulation was performed for 500&nbsp;ns and is shown at 1&nbsp;ns per frame. The protein
+is the grey cartoon and Phe25 where GTP binds is shown in red. The ligand, and any residue that
+contacts it in at least a quarter of the frames, are sticks colored by atom type. SAM is orange.
+The green sphere is Mg<sup>2+</sup> and the yellow lines are hydrogen bonds between the protein
+and the ligand. The small red spheres are ordered waters. I chose ordered water as waters that sit
+at a particular site for at least half the run, within 6&nbsp;&Aring; of the ligand.</p>
 
-<p class="note">Each system has the rendered video on the left and an interactive viewer on
-the right, loaded only when you open its section. The viewer shows the protein, the ligand, SAM,
-Mg<sup>2+</sup> and the same contact residues as the video, recomputes hydrogen bonds as you
-scrub, and is averaged over the same 5&nbsp;frames, so it moves at the same rate. It does
-<em>not</em> show the ordered waters. Drag to rotate, scroll to zoom, and
-&ldquo;Reset view&rdquo; undoes a slabbed or lost view.</p>
+<p>I&rsquo;ve set up a rendered video on the left and an interactive viewer on the right that you
+can play with. The viewer shows the protein, the ligand, SAM, Mg<sup>2+</sup> and the same contact
+residues as the video. It doesn&rsquo;t show the ordered waters. Drag to rotate, scroll to zoom,
+and &ldquo;Reset view&rdquo; undoes a slabbed or lost view.</p>
 
 <details class="sys">
 <summary>GTP</summary>
