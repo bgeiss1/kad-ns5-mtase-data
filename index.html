@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<title>KAD &ndash; NS5 MTase Data</title>
+<style>
+  :root{
+    --ink:#1a1d21; --muted:#5d6670; --line:#dfe3e8; --bg:#ffffff; --panel:#f6f8fa;
+    --accent:#1b5e8a; --warn-bg:#fff6e5; --warn-line:#e0b464;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px 80px}
+  header{border-bottom:1px solid var(--line);margin-bottom:36px;padding:48px 0 28px}
+  h1{margin:0 0 6px;font-size:30px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:17px;margin:0}
+  .meta{color:var(--muted);font-size:13px;margin-top:14px}
+  h2{font-size:20px;margin:40px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  h3{font-size:16px;margin:26px 0 8px}
+  p{margin:0 0 14px}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0 20px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+  th{background:var(--panel);font-weight:600}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  code{background:var(--panel);padding:1px 5px;border-radius:3px;font-size:13px}
+  .notice{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:6px;
+          padding:14px 16px;margin:0 0 28px;font-size:15px}
+  .pending{color:var(--muted);font-style:italic;background:var(--panel);
+           border:1px dashed var(--line);border-radius:6px;padding:20px;text-align:center}
+  ul{margin:0 0 14px;padding-left:22px}
+  footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);
+         color:var(--muted);font-size:13px}
+  a{color:var(--accent)}
+  details.sys { border: 1px solid #ddd; border-radius: 4px; margin: 0.6em 0; background: #fafafa; }
+  details.sys > summary { cursor: pointer; padding: 0.6em 0.9em; font-weight: 600; }
+  details.sys[open] > summary { border-bottom: 1px solid #e5e5e5; }
+  details.sys > *:not(summary) { margin: 0.9em; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1em; align-items: start; }
+  @media (max-width: 900px) { .pair { grid-template-columns: 1fr; } }
+  .pair video, .one video { width: 100%; border: 1px solid #ddd; border-radius: 4px; background: #fff; }
+  .one { max-width: 860px; }
+  .lbl { font-size: 0.85em; color: #666; margin-bottom: 0.35em; }
+  .ngl { width: 100%; aspect-ratio: 16 / 9; border: 1px solid #ddd; border-radius: 4px; background: #fff; }
+  .ctl { display: flex; align-items: center; gap: 0.6em; margin-top: 0.5em; }
+  .ctl input[type=range] { flex: 1; }
+  .ctl button { padding: 0.2em 0.9em; }
+  .frm { font-variant-numeric: tabular-nums; font-size: 0.9em; color: #444; min-width: 5em; }
+  .note { font-size: 0.85em; color: #666; }
+  figure { margin: 1.2em 0; }
+  figure img { width: 100%; max-width: 980px; border: 1px solid #ddd; border-radius: 4px; background:#fff; }
+  figure.vid { margin: 1.2em 0; }
+  figure.vid video { width: 100%; max-width: 860px; border: 1px solid #ddd; border-radius: 4px; background:#fff; }
+  figure.vid figcaption { font-size: 0.9em; color: #555; margin-top: 0.4em; }
+</style>
+<script src="vendor/ngl.js"></script>
+<script src="viewer.js?v=9"></script>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>KAD &ndash; NS5 MTase Data</h1>
+  <p class="sub">Molecular dynamics of the KAD-039 / KAD-050 fleximer nucleotide series at the
+     flavivirus NS5 methyltransferase cap site</p>
+  <p class="meta">Geiss Lab, Colorado State University &middot; unpublished &middot;
+     page last updated <span id="upd">3 December 2026</span></p>
+</header>
+
+<h2>Scope</h2>
+<p>All-atom MD of 4&prime;-azido fleximer nucleotide analogues (KAD-039 and KAD-050, as
+   monophosphates and triphosphates) bound at the cap/GTP site of the dengue-2 NS5
+   methyltransferase domain, with GTP and GMP as positive controls. The question is
+   whether the analogues hold the cap-site pose that the natural nucleotides occupy.</p>
+
+<h2>System preparation</h2>
+<ul>
+  <li><strong>Structure</strong> &mdash; PDB <code>3EVG</code>, dengue-2 NS5 MTase domain.
+      Crystallographic sulfates removed; the bound SAH converted to SAM.</li>
+  <li><strong>Ligand poses</strong> &mdash; built by superposing each ligand&rsquo;s
+      ribose-5&prime;-phosphate onto the nucleotide of <code>2P1D</code>.</li>
+  <li><strong>Force field</strong> &mdash; <code>amber99sb-ildn_mod</code> for protein;
+      Hu <em>et al.</em> 2024 ATP-B3 parameters for GTP/GMP; a project GAFF2/RESP set for the
+      KAD ligands; Alln&eacute;r, Nilsson &amp; Villa (2012) parameters for Mg<sup>2+</sup>.</li>
+  <li><strong>Solvation</strong> &mdash; TIP3P, truncated octahedron, 2.0&nbsp;nm padding,
+      0.15&nbsp;M NaCl, net-neutral.</li>
+  <li><strong>Protocol</strong> &mdash; energy minimisation, 500&nbsp;ps restrained NVT,
+      1&nbsp;ns restrained NPT, then unrestrained production at 310&nbsp;K and 1&nbsp;bar,
+      2&nbsp;fs step, LINCS on h-bonds, PME, 1.2&nbsp;nm cutoffs.</li>
+  <li><strong>Engine</strong> &mdash; GROMACS 2026.4 and 2025.4, one GPU per system.</li>
+</ul>
+
+<h2>Systems</h2>
+<table>
+  <thead><tr><th>System</th><th>Ligand</th><th>Mg<sup>2+</sup></th><th class="n">Atoms</th><th class="n">Production (ns)</th></tr></thead>
+  <tbody>
+    <tr><td>GTP</td><td>GTP</td><td>&ndash;</td><td class="n">77,305</td><td class="n">546.8</td></tr>
+    <tr><td>GMP</td><td>GMP (5&prime;-GMP)</td><td>&ndash;</td><td class="n">77,320</td><td class="n">556.6</td></tr>
+    <tr><td>GTP-Mg</td><td>GTP</td><td>yes</td><td class="n">77,305</td><td class="n">500.0</td></tr>
+    <tr><td>KAD-039-MP</td><td>KAD-039 monophosphate</td><td>&ndash;</td><td class="n">77,296</td><td class="n">500.0</td></tr>
+    <tr><td>KAD-039-TP</td><td>KAD-039 triphosphate</td><td>&ndash;</td><td class="n">77,314</td><td class="n">500.0</td></tr>
+    <tr><td>KAD-039-TP-Mg</td><td>KAD-039 triphosphate</td><td>yes</td><td class="n">77,293</td><td class="n">500.0</td></tr>
+    <tr><td>KAD-050-MP</td><td>KAD-050 monophosphate</td><td>&ndash;</td><td class="n">77,293</td><td class="n">500.0</td></tr>
+    <tr><td>KAD-050-TP</td><td>KAD-050 triphosphate</td><td>&ndash;</td><td class="n">77,305</td><td class="n">500.0</td></tr>
+    <tr><td>KAD-050-TP-Mg</td><td>KAD-050 triphosphate</td><td>yes</td><td class="n">77,293</td><td class="n">500.0</td></tr>
+  </tbody>
+</table>
+
+<h2>Trajectories</h2>
+<p>There&rsquo;s one video per system, all over the same 0&ndash;500&nbsp;ns window at 1&nbsp;ns per frame. We fitted every structure onto the same reference
+(256 C&alpha;), so the protein sits in the same orientation in all of them and you can compare
+them side by side. The protein is the grey cartoon and Phe25 is red. The ligand, and any residue
+that contacts it in at least a quarter of the frames, are sticks coloured by atom type. SAM is
+orange, and we left its own contact residues out so the pocket stays readable. The green sphere is
+Mg<sup>2+</sup> and the yellow lines are hydrogen bonds between the protein and the ligand
+(3.5&nbsp;&Aring;, 30&deg;). The small red spheres are ordered waters. We picked those sites by
+asking where a water sits for at least half the run at three times the bulk water density we
+measured in that same trajectory, within 6&nbsp;&Aring; of the ligand, and each sphere then tracks
+the actual water sitting in that site frame by frame.</p>
+
+<p class="note">Each system has the rendered video on the left and an interactive viewer on
+the right, loaded only when you open its section. The viewer shows the protein, the ligand, SAM,
+Mg<sup>2+</sup> and the same contact residues as the video, recomputes hydrogen bonds as you
+scrub, and is averaged over the same 5&nbsp;frames, so it moves at the same rate. It does
+<em>not</em> show the ordered waters. Drag to rotate, scroll to zoom, and
+&ldquo;Reset view&rdquo; undoes a slabbed or lost view.</p>
+
+<details class="sys">
+<summary>GTP</summary>
+<div class="pair">
+  <div><div class="lbl">Rendered video</div><video controls preload="metadata" src="media/GTP_traj.mp4"></video></div>
+  <div><div class="lbl">Interactive viewer</div>
+    <div id="v-GTP" class="ngl"></div>
+    <div class="ctl"><button id="v-GTP-play" disabled>Play</button><input id="v-GTP-slider" type="range" min="0" max="1" value="0" disabled><button id="v-GTP-reset">Reset view</button><span id="v-GTP-label" class="frm"></span></div>
+    <div id="v-GTP-status" class="note">opening...</div>
+  </div>
+</div>
+<script>document.currentScript.parentElement.addEventListener("toggle",function(){if(this.open)kadViewer({id:"v-GTP",pdb:"traj/GTP.pdb?v=4",xtc:"traj/GTP.xtc?v=4",lig:"GTP",mg:0,smooth:5,dt:1,keyres:[14, 17, 18, 19, 20, 22, 29, 57, 149, 150, 151, 152, 157, 212, 214, 215]});},{once:false});</script>
+</details>
+
+<details class="sys">
+<summary>GTP + Mg2+</summary>
+<div class="pair">
+  <div><div class="lbl">Rendered video</div><video controls preload="metadata" src="media/GTP_Mg_traj.mp4"></video></div>
+  <div><div class="lbl">Interactive viewer</div>
+    <div id="v-GTP_Mg" class="ngl"></div>
+    <div class="ctl"><button id="v-GTP_Mg-play" disabled>Play</button><input id="v-GTP_Mg-slider" type="range" min="0" max="1" value="0" disabled><button id="v-GTP_Mg-reset">Reset view</button><span id="v-GTP_Mg-label" class="frm"></span></div>
+    <div id="v-GTP_Mg-status" class="note">opening...</div>
+  </div>
+</div>
+<script>document.currentScript.parentElement.addEventListener("toggle",function(){if(this.open)kadViewer({id:"v-GTP_Mg",pdb:"traj/GTP_Mg.pdb?v=4",xtc:"traj/GTP_Mg.xtc?v=4",lig:"GTP",mg:1,smooth:5,dt:1,keyres:[14, 17, 18, 19, 20, 21, 22, 29, 57, 150, 151, 152, 157, 212, 214]});},{once:false});</script>
+</details>
+
+<details class="sys">
+<summary>GMP</summary>
+<div class="pair">
+  <div><div class="lbl">Rendered video</div><video controls preload="metadata" src="media/GMP_traj.mp4"></video></div>
+  <div><div class="lbl">Interactive viewer</div>
+    <div id="v-GMP" class="ngl"></div>
+    <div class="ctl"><button id="v-GMP-play" disabled>Play</button><input id="v-GMP-slider" type="range" min="0" max="1" value="0" disabled><button id="v-GMP-reset">Reset view</button><span id="v-GMP-label" class="frm"></span></div>
+    <div id="v-GMP-status" class="note">opening...</div>
+  </div>
+</div>
+<script>document.currentScript.parentElement.addEventListener("toggle",function(){if(this.open)kadViewer({id:"v-GMP",pdb:"traj/GMP.pdb?v=4",xtc:"traj/GMP.xtc?v=4",lig:"GMP",mg:0,smooth:5,dt:1,keyres:[14, 17, 18, 19, 20, 22, 150, 151, 152, 157, 212, 214, 215]});},{once:false});</script>
+</details>
+
+<details class="sys">
+<summary>KAD-039 monophosphate</summary>
+<div class="pair">
+  <div><div class="lbl">Rendered video</div><video controls preload="metadata" src="media/KAD-039-MP_traj.mp4"></video></div>
+  <div><div class="lbl">Interactive viewer</div>
+    <div id="v-KAD-039-MP" class="ngl"></div>
+    <div class="ctl"><button id="v-KAD-039-MP-play" disabled>Play</button><input id="v-KAD-039-MP-slider" type="range" min="0" max="1" value="0" disabled><button id="v-KAD-039-MP-reset">Reset view</button><span id="v-KAD-039-MP-label" class="frm"></span></div>
+    <div id="v-KAD-039-MP-status" class="note">opening...</div>
+  </div>
+</div>
+<script>document.currentScript.parentElement.addEventListener("toggle",function(){if(this.open)kadViewer({id:"v-KAD-039-MP",pdb:"traj/KAD-039-MP.pdb?v=4",xtc:"traj/KAD-039-MP.xtc?v=4",lig:"MOL",mg:0,smooth:5,dt:1,keyres:[29, 35, 38, 41, 54, 55, 56, 57, 84, 110, 212]});},{once:false});</script>
+</details>
+
+<details class="sys">
+<summary>KAD-039 triphosphate</summary>
+<div class="pair">
+  <div><div class="lbl">Rendered video</div><video controls preload="metadata" src="media/KAD-039-TP_traj.mp4"></video></div>
+  <div><div class="lbl">Interactive viewer</div>
+    <div id="v-KAD-039-TP" class="ngl"></div>
+    <div class="ctl"><button id="v-KAD-039-TP-play" disabled>Play</button><input id="v-KAD-039-TP-slider" type="range" min="0" max="1" value="0" disabled><button id="v-KAD-039-TP-reset">Reset view</button><span id="v-KAD-039-TP-label" class="frm"></span></div>
+    <div id="v-KAD-039-TP-status" class="note">opening...</div>
+  </div>
+</div>
+<script>document.currentScript.parentElement.addEventListener("toggle",function(){if(this.open)kadViewer({id:"v-KAD-039-TP",pdb:"traj/KAD-039-TP.pdb?v=4",xtc:"traj/KAD-039-TP.xtc?v=4",lig:"MOL",mg:0,smooth:5,dt:1,keyres:[26, 29, 35, 38, 42, 57, 84, 108, 109, 110, 111, 212]});},{once:false});</script>
+</details>
+
+<details class="sys">
+<summary>KAD-039 triphosphate + Mg2+</summary>
+<div class="pair">
+  <div><div class="lbl">Rendered video</div><video controls preload="metadata" src="media/KAD-039-TP-MG_traj.mp4"></video></div>
+  <div><div class="lbl">Interactive viewer</div>
+    <div id="v-KAD-039-TP-MG" class="ngl"></div>
+    <div class="ctl"><button id="v-KAD-039-TP-MG-play" disabled>Play</button><input id="v-KAD-039-TP-MG-slider" type="range" min="0" max="1" value="0" disabled><button id="v-KAD-039-TP-MG-reset">Reset view</button><span id="v-KAD-039-TP-MG-label" class="frm"></span></div>
+    <div id="v-KAD-039-TP-MG-status" class="note">opening...</div>
+  </div>
+</div>
+<script>document.currentScript.parentElement.addEventListener("toggle",function(){if(this.open)kadViewer({id:"v-KAD-039-TP-MG",pdb:"traj/KAD-039-TP-MG.pdb?v=4",xtc:"traj/KAD-039-TP-MG.xtc?v=4",lig:"MOL",mg:1,smooth:5,dt:1,keyres:[14, 26, 27, 29, 30, 35, 57, 150, 151, 212, 214, 247, 248, 249]});},{once:false});</script>
+</details>
+
+<details class="sys">
+<summary>KAD-050 monophosphate</summary>
+<div class="pair">
+  <div><div class="lbl">Rendered video</div><video controls preload="metadata" src="media/KAD-050-MP_traj.mp4"></video></div>
+  <div><div class="lbl">Interactive viewer</div>
+    <div id="v-KAD-050-MP" class="ngl"></div>
+    <div class="ctl"><button id="v-KAD-050-MP-play" disabled>Play</button><input id="v-KAD-050-MP-slider" type="range" min="0" max="1" value="0" disabled><button id="v-KAD-050-MP-reset">Reset view</button><span id="v-KAD-050-MP-label" class="frm"></span></div>
+    <div id="v-KAD-050-MP-status" class="note">opening...</div>
+  </div>
+</div>
+<script>document.currentScript.parentElement.addEventListener("toggle",function(){if(this.open)kadViewer({id:"v-KAD-050-MP",pdb:"traj/KAD-050-MP.pdb?v=4",xtc:"traj/KAD-050-MP.xtc?v=4",lig:"MOL",mg:0,smooth:5,dt:1,keyres:[29, 57, 61, 148, 149, 150, 181, 183, 212, 215, 217]});},{once:false});</script>
+</details>
+
+<details class="sys">
+<summary>KAD-050 triphosphate</summary>
+<div class="pair">
+  <div><div class="lbl">Rendered video</div><video controls preload="metadata" src="media/KAD-050-TP_traj.mp4"></video></div>
+  <div><div class="lbl">Interactive viewer</div>
+    <div id="v-KAD-050-TP" class="ngl"></div>
+    <div class="ctl"><button id="v-KAD-050-TP-play" disabled>Play</button><input id="v-KAD-050-TP-slider" type="range" min="0" max="1" value="0" disabled><button id="v-KAD-050-TP-reset">Reset view</button><span id="v-KAD-050-TP-label" class="frm"></span></div>
+    <div id="v-KAD-050-TP-status" class="note">opening...</div>
+  </div>
+</div>
+<script>document.currentScript.parentElement.addEventListener("toggle",function(){if(this.open)kadViewer({id:"v-KAD-050-TP",pdb:"traj/KAD-050-TP.pdb?v=4",xtc:"traj/KAD-050-TP.xtc?v=4",lig:"MOL",mg:0,smooth:5,dt:1,keyres:[17, 18, 20, 21, 22, 26, 29, 57, 148, 149, 150, 152, 183, 212, 214, 215]});},{once:false});</script>
+</details>
+
+<details class="sys">
+<summary>KAD-050 triphosphate + Mg2+</summary>
+<div class="pair">
+  <div><div class="lbl">Rendered video</div><video controls preload="metadata" src="media/KAD-050-TP-MG_traj.mp4"></video></div>
+  <div><div class="lbl">Interactive viewer</div>
+    <div id="v-KAD-050-TP-MG" class="ngl"></div>
+    <div class="ctl"><button id="v-KAD-050-TP-MG-play" disabled>Play</button><input id="v-KAD-050-TP-MG-slider" type="range" min="0" max="1" value="0" disabled><button id="v-KAD-050-TP-MG-reset">Reset view</button><span id="v-KAD-050-TP-MG-label" class="frm"></span></div>
+    <div id="v-KAD-050-TP-MG-status" class="note">opening...</div>
+  </div>
+</div>
+<script>document.currentScript.parentElement.addEventListener("toggle",function(){if(this.open)kadViewer({id:"v-KAD-050-TP-MG",pdb:"traj/KAD-050-TP-MG.pdb?v=4",xtc:"traj/KAD-050-TP-MG.xtc?v=4",lig:"MOL",mg:1,smooth:5,dt:1,keyres:[14, 17, 18, 22, 26, 29, 57, 148, 149, 150, 151, 152, 212, 214, 215]});},{once:false});</script>
+</details>
+
+
+<h2>Figures</h2>
+<figure>
+<img src="figs/O4prime_Phe25CG_distance.png?v=1" alt="Ligand ribose O4' to Phe25 C-gamma distance over 0-500 ns for all nine systems">
+</figure>
+<p>This is the distance from the ligand&rsquo;s ribose ring oxygen (O4&prime;) to the
+C&gamma; of Phe25, the residue that stacks on the cap guanine, over the whole
+0&ndash;500&nbsp;ns of every run. The pale line is every frame and the solid line is a
+10&nbsp;ns running mean. Blue is the three guanine controls, orange is the six KAD analogues.</p>
+<table>
+  <thead><tr><th>System</th><th class="n">Median (&Aring;)</th><th class="n">Median, 250&ndash;500 ns (&Aring;)</th><th class="n">Min</th><th class="n">Max</th></tr></thead>
+  <tbody>
+    <tr><td>GTP</td><td class="n">6.3</td><td class="n">8.2</td><td class="n">4.7</td><td class="n">22.4</td></tr>
+    <tr><td>GTP + Mg<sup>2+</sup></td><td class="n">5.8</td><td class="n">5.8</td><td class="n">4.6</td><td class="n">8.1</td></tr>
+    <tr><td>GMP</td><td class="n">6.4</td><td class="n">6.5</td><td class="n">4.4</td><td class="n">9.5</td></tr>
+    <tr><td>KAD-039-MP</td><td class="n">15.5</td><td class="n">15.1</td><td class="n">5.8</td><td class="n">23.7</td></tr>
+    <tr><td>KAD-039-TP</td><td class="n">16.0</td><td class="n">16.2</td><td class="n">5.0</td><td class="n">24.6</td></tr>
+    <tr><td>KAD-039-TP + Mg<sup>2+</sup></td><td class="n">10.5</td><td class="n">10.9</td><td class="n">5.0</td><td class="n">16.4</td></tr>
+    <tr><td>KAD-050-MP</td><td class="n">13.9</td><td class="n">13.6</td><td class="n">5.0</td><td class="n">21.6</td></tr>
+    <tr><td>KAD-050-TP</td><td class="n">8.9</td><td class="n">9.0</td><td class="n">3.8</td><td class="n">20.1</td></tr>
+    <tr><td>KAD-050-TP + Mg<sup>2+</sup></td><td class="n">9.6</td><td class="n">9.2</td><td class="n">5.3</td><td class="n">22.4</td></tr>
+  </tbody>
+</table>
+<p class="note">One run per system, so each row is n&nbsp;=&nbsp;1 and these differences have
+not been tested. Two things cut against reading the split too cleanly. GTP itself leaves the
+pocket at about 370&nbsp;ns and does not come back, and KAD-050-TP sits closer than the other
+analogues for most of the run. The starting poses of the KAD ligands were modelled onto the
+2P1D nucleotide rather than crystallised, so a bad starting pose is not excluded.</p>
+
+<h2>Caveats</h2>
+<ul>
+  <li>We ran just one trajectory per system, so these are just preliminary results.</li>
+  <li>Ligand poses were modelled onto a crystal nucleotide, so it&rsquo;s possible the starting confirmation was off. We&rsquo;ll run some additional simulations to test this.</li>
+  <li>We need to run some additional QM calculations on the biaryl group and the 4&prime;-azide to make sure our MD parameters are correct since they&rsquo;re not standard in the GROMACS force field we&rsquo;re using.</li>
+</ul>
+
+</div>
+</body>
+</html>
